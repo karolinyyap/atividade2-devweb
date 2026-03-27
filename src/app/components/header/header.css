@@ -1,11 +1,11 @@
 .header {
-  background: #1a2540;
+  background: #2f8f2f;
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 0 36px;
   height: 62px;
-  border-bottom: 2px solid #2d55c8;
+  border-bottom: 2px solid #56a556;
   margin: 0;
   font-family: 'Segoe UI', sans-serif;
 }
@@ -19,7 +19,6 @@
   align-items: center;
   gap: 10px;
   margin: 0;
-  font-family: 'Segoe UI', sans-serif;
 }
 
 .logo::before {
@@ -28,7 +27,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #60a5fa;
+  background: #3aa63a;
 }
 
 nav {
@@ -45,7 +44,6 @@ nav a {
   border-radius: 6px;
   border: 1px solid transparent;
   transition: all 0.2s;
-  font-family: 'Segoe UI', sans-serif;
 }
 
 nav a:hover {
@@ -56,6 +54,6 @@ nav a:hover {
 
 nav a.ativo {
   color: white;
-  background: #2d55c8;
-  border-color: #2d55c8;
+  background: #2f8f2f;
+  border-color: #3aa63a;
 }
