@@ -1,0 +1,193 @@
+<div class="page">
+  <!-- Card do Formulário -->
+  <div class="card">
+    <div class="card-header">
+      <h2>Formulário de Matrícula</h2>
+      <p>Preencha todos os campos obrigatórios para concluir seu cadastro</p>
+    </div>
+
+    <form #formMatricula="ngForm" (ngSubmit)="onSubmit(formMatricula)">
+      <div class="card-body">
+        <div class="form-grid">
+          <!-- Nome -->
+          <div class="campo full">
+            <label for="nome">Nome Completo *</label>
+            <input
+              type="text"
+              id="nome"
+              name="nome"
+              ngModel
+              required
+              minlength="3"
+              #nome="ngModel"
+              placeholder="Digite seu nome completo"
+            />
+            <div class="erro" *ngIf="nome.invalid && (nome.touched || nome.dirty)">
+              <small *ngIf="nome.errors?.['required']">O nome é obrigatório</small>
+              <small *ngIf="nome.errors?.['minlength']"
+                >O nome está inválido (mínimo 3 caracteres)</small
+              >
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="campo full">
+            <label for="email">E-mail *</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              ngModel
+              required
+              email
+              #email="ngModel"
+              placeholder="seu@email.com"
+            />
+            <div class="erro" *ngIf="email.invalid && (email.touched || email.dirty)">
+              <small *ngIf="email.errors?.['required']">O e-mail é obrigatório</small>
+              <small *ngIf="email.errors?.['email']">O e-mail está inválido</small>
+            </div>
+          </div>
+
+          <!-- Idade -->
+          <div class="campo">
+            <label for="idade">Idade *</label>
+            <input
+              type="number"
+              id="idade"
+              name="idade"
+              ngModel
+              required
+              min="18"
+              #idade="ngModel"
+              placeholder="Ex: 25"
+            />
+            <div class="erro" *ngIf="idade.invalid && (idade.touched || idade.dirty)">
+              <small *ngIf="idade.errors?.['required']">A idade é obrigatória</small>
+              <small *ngIf="idade.errors?.['min']">A idade mínima é 18 anos</small>
+            </div>
+          </div>
+
+          <!-- Gênero -->
+          <div class="campo">
+            <label for="genero">Gênero *</label>
+            <select id="genero" name="genero" ngModel required #genero="ngModel">
+              <option value="">Selecione</option>
+              <option value="feminino">Feminino</option>
+              <option value="masculino">Masculino</option>
+              <option value="outro">Outro</option>
+            </select>
+            <div class="erro" *ngIf="genero.invalid && (genero.touched || genero.dirty)">
+              <small>Selecione um gênero</small>
+            </div>
+          </div>
+
+          <!-- Senha -->
+          <div class="campo">
+            <label for="senha">Senha *</label>
+            <input
+              type="password"
+              id="senha"
+              name="senha"
+              ngModel
+              required
+              minlength="6"
+              #senha="ngModel"
+              placeholder="Mínimo 6 caracteres"
+            />
+            <div class="erro" *ngIf="senha.invalid && (senha.touched || senha.dirty)">
+              <small *ngIf="senha.errors?.['required']">A senha é obrigatória</small>
+              <small *ngIf="senha.errors?.['minlength']"
+                >A senha está inválida (mínimo 6 caracteres)</small
+              >
+            </div>
+          </div>
+
+          <!-- Confirmar Senha -->
+          <div class="campo">
+            <label for="confirmarSenha">Confirmar Senha *</label>
+            <input
+              type="password"
+              id="confirmarSenha"
+              name="confirmarSenha"
+              ngModel
+              required
+              #confirmarSenha="ngModel"
+              placeholder="Repita a senha"
+            />
+            <div
+              class="erro"
+              *ngIf="
+                confirmarSenha.touched &&
+                formMatricula.value.senha !== formMatricula.value.confirmarSenha
+              "
+            >
+              <small>A confirmação de senha é obrigatória</small>
+            </div>
+            <div
+              class="erro"
+              *ngIf="
+                confirmarSenha.valid &&
+                senha.value !== confirmarSenha.value &&
+                (confirmarSenha.touched || confirmarSenha.dirty)
+              "
+            >
+              <small>As senhas não coincidem</small>
+            </div>
+          </div>
+
+          <!-- Cidade -->
+          <div class="campo full">
+            <label for="cidade">Cidade *</label>
+            <select id="cidade" name="cidade" ngModel required #cidade="ngModel">
+              <option value="">Selecione</option>
+              <option value="Colatina">Colatina</option>
+              <option value="Marilândia">Marilândia</option>
+              <option value="Linhares">Linhares</option>
+              <option value="Vitória">Vitória</option>
+              <option value="Serra">Serra</option>
+              <option value="Outra">Outra</option>
+            </select>
+            <div class="erro" *ngIf="cidade.invalid && (cidade.touched || cidade.dirty)">
+              <small>Selecione uma cidade</small>
+            </div>
+          </div>
+
+          <!-- Termos -->
+          <div class="campo-check">
+            <input type="checkbox" id="termos" name="termos" ngModel required #termos="ngModel" />
+            <label for="termos">Aceito os termos e condições *</label>
+            <div class="erro" *ngIf="termos.invalid && (termos.touched || termos.dirty)">
+              <small>Você deve aceitar os termos</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <button
+          type="submit"
+          class="btn-cadastrar"
+          [disabled]="formMatricula.invalid || senha.value !== confirmarSenha.value"
+        >
+          Cadastrar
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- POPUP -->
+  <div class="overlay" *ngIf="mostrarPopup">
+    <div class="popup">
+      <h3>Cadastro realizado com sucesso!</h3>
+
+      <p><strong>Nome:</strong> {{ dados.nome }}</p>
+      <p><strong>Email:</strong> {{ dados.email }}</p>
+      <p><strong>Idade:</strong> {{ dados.idade }}</p>
+      <p><strong>Gênero:</strong> {{ dados.genero }}</p>
+      <p><strong>Cidade:</strong> {{ dados.cidade }}</p>
+
+      <button (click)="fecharPopup()" class="btn-fechar">Fechar</button>
+    </div>
+  </div>
+</div>
